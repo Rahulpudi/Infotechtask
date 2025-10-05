@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume Landing Page</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif !important;
+      font-weight: normal;
+    }
+p{
+color: #595959;
+}
+
+     h3 {
+       font-family: 'Poppins',sans-serif;
+       font-weight: 500 !important;
+       color: #000 !important;
+    }
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: #333;
+      line-height: 1.5;
+      background: #FFBFCA;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    header {
+      background: #fff;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+
+    /* Navbar */
+    .navbar {
+      max-width: 1200px;
+      margin: auto;
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #E63946;
+    }
+.logo-img {
+  height: 40px; /* adjust logo size */
+  width: auto;
+}
+
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      font-weight: 500;
+      color: #333;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #E63946;
+    }
+
+    .btn-primary {
+      background: #E63946;
+      color: #fff;
+      padding: 0.6rem 1.2rem;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .btn-primary:hover {
+      background: #c42e3a;
+box-shadow: 0 0 10px rgba(0, 0, 0, 0.3); /* dark glow */
+  transition: all 0.3s ease;
+    }
+
+    /* Hero Background Wrapper */
+    .hero-wrapper {
+      background: #FECDD5;/* site background */
+      padding: 4rem 2rem;
+    }
+
+    /* Hero Section */
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1200px;
+      margin: auto;
+      gap: 2rem;
+    }
+
+    .hero-text {
+      flex: 1;
+    }
+
+    .hero-text h1 {
+      font-size: 2.5rem;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .hero-text h1 span {
+      color: #E63946;
+    }
+
+    .hero-text p {
+      margin-bottom: 1.5rem;
+      font-size: 0.95rem;
+      color: #555;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .btn-outline {
+      border: 2px solid #E63946;
+      color: #E63946;
+      padding: 0.6rem 1.2rem;
+      background: #FFFFFF;
+      border-radius: 50px;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .btn-outline:hover {
+box-shadow: 0 0 10px rgba(0, 0, 0, 0.3); /* dark glow */
+  transition: all 0.3s ease;
+    }
+
+    /* Hero Image Section */
+    .hero-img {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      background: #FECDD5;
+      border-radius: 12px;
+      padding: 20px;
+      overflow: visible;
+    }
+
+    .hero-img img {
+      width: 100%;
+      max-width: 400px;
+      border-radius: 12px;
+      display: block;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Concentric circles */
+    .circle-bg {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 1;
+    }
+
+    .circle-bg.inner {
+      width: 300px;
+      height: 300px;
+      background: #FECDD5;
+    }
+
+    .circle-bg.outer {
+      width: 430px;
+      height: 430px;
+      background: #FFBFCA;
+      z-index: 0;
+      background-opacity : 20px;
+    }
+
+    /* Rating box near phone */
+    .rating-box {
+      position: absolute;
+      top: 54%;
+      right: 58%;
+      background: #fff;
+      padding: 15px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      font-size: 0.85rem;
+      z-index: 3;
+      max-width: 1050px;
+    }
+
+    .rating-top {
+      display: flex;
+      align-items: stretch; /* make children equal height */
+    }
+
+    .rating-number {
+      font-size: 3rem;
+      font-weight: 700;
+      color: #1CB098;
+      line-height: 1;
+      margin-right: 10px;
+      display: flex;
+      align-items: center; /* center the number vertically */
+    }
+
+    .rating-info {
+      display: flex;
+      flex-direction: column;
+      justify-content: center; /* aligns stars + text vertically */
+    }
+
+    .stars {
+      color: #FFD700;
+      font-size: 1.5rem;
+    }
+
+    .rating-text {
+      font-size: 1rem;
+      color: #444;
+    }
+
+
+    /* Badge box near belt */
+    .badge-box {
+      position: absolute;
+      bottom: 13%;
+      left: 59%;
+      background: #fff;
+      padding: 10px 15px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      font-size: 0.85rem;
+      z-index: 3;
+      max-width: 200px;
+    }
+
+    .badge-box svg {
+      width: 60px;
+      height: 60px;
+      fill: #E63946;
+    }
+
+    .badge-box strong {
+      color: black;
+      font-weight: bold;
+      font-size: 1.5rem;
+    }
+
+    /* Services Section */
+    .services {
+      padding: 4rem 2rem;
+      background: #f9f9f9;
+      text-align: center;
+    }
+
+    .services h2 {
+      font-size: 1.8rem;
+      margin-bottom: 2rem;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .service-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .card {
+      background: #fff;
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      text-align: left;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card img {
+      height: 150px;
+      margin-bottom: 1rem;
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+      color: #E63946;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: #555;
+    }
+
+    /* Responsive */
+    @media(max-width: 768px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+      }
+      .hero-buttons {
+        justify-content: center;
+      }
+      .hero-img img {
+        max-width: 350px;
+        margin: auto;
+      }
+      .rating-box, .badge-box {
+        position: static;
+        margin: 10px auto;
+      }
+    }
+
+.curved-lines {
+  position: relative;
+  display: inline-block;
+}
+
+.curved-lines::before,
+.curved-lines::after {
+  content: '';
+  position: absolute;
+  left: 0;
+
+  border-top: 4px solid #FA1239; /* This makes curves face downwards */
+  border-radius: 50%; /* Creates a smooth concave curve */
+}
+
+/* Smaller top curve */
+.curved-lines::before {
+  bottom: -4px; /* position under text */
+  width: 60%;
+  left: 10%;
+  height: 6px;
+}
+
+/* Larger bottom curve */
+.curved-lines::after {
+  bottom: -16px; /* more below the first curve */
+  width: 87%;
+  height: 10px;
+}
+
+
+
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="navbar">
+      <div class="logo">
+  <img src="images/company.png" alt="Company Logo" class="logo-img">
+</div>
+      <nav class="nav-links">
+        <a href="#">Home</a>
+        <a href="#">About Us</a>
+        <a href="#">Services</a>
+        <a href="#">Pricing</a>
+        <a href="#">FAQ</a>
+      </nav>
+      <a href="#" class="btn-primary">Get a Quote</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-wrapper">
+    <div class="hero">
+      <div class="hero-text">
+        <h1 style = "font-weight: 500;">Your Resume <br><span class = "curved-lines" style = "font-weight: 500; color: #FA1239;">Deserves A Yes</span> Let’s <br> Make It Happen</h1>
+        <p style = "color: black;">If your resume isn’t getting responses, it’s time for an upgrade. Get an ATS-optimized resume crafted by HR experts to help you land more interviews. Our resumes are designed to get your foot in the door and place your name at the top of the shortlist.</p>
+        <div class="hero-buttons">
+          <a href="#" class="btn-outline">RESUME PACKAGES</a>
+          <a href="#" class="btn-primary">CONTACT US</a>
+        </div>
+      </div>
+      <div class="hero-img">
+        <!-- Concentric Circles -->
+        <div class="circle-bg outer"></div>
+        <div class="circle-bg inner"></div>
+
+        <img src="images/hero.png" alt="hero Image">
+
+        <!-- Floating Rating -->
+        <div class="rating-box">
+    <div class="rating-top">
+    <span class="rating-number" style="font-family: 'Inter', sans-serif;">4.9</span>
+      <div class="rating-info">
+        <span class="stars">★★★★★</span>
+        <span class="rating-text">Instructor Rating</span>
+      </div>
+    </div>
+  </div>
+
+
+
+        <!-- Floating Badge -->
+        <div class="badge-box">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M12 2L1 7l11 5 9-4.09V17h2V7L12 2zM3 9.27v2.05l7 3.18v-2.05L3 9.27zM10 18v4l2-1 2 1v-4l-2-1-2 1z"/>
+          </svg>
+          <div>
+            <strong>260+</strong><br>
+            Online Resume Created
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section class="services">
+    <h2 style = "font-weight: 500; ">You’re Not Just <span style="color: #FA1239; font-weight: 500;">Another Applicant</span> And Your <br> Resume Shouldn’t Look Like One</h2>
+    <div class="service-cards">
+      <div class="card">
+        <img src="images/resume (1).png" alt="Resume">
+        <h3 style="text-align: center;">A Resume Format That Gets You Interviews</h3><br>
+        <p style="text-align: center;">Get a professionally written, keyword-optimized resume that lands in recruiter inboxes.</p>
+      </div>
+      <div class="card">
+        <img src="images/cover.png" alt="Cover">
+        <h3 style="text-align: center;">A Cover Letter Style That Stands Out Strong</h3><br>
+        <p style="text-align: center;">Stand out with a cover letter that speaks directly to the role and reflects your strengths.</p>
+      </div>
+      <div class="card">
+        <img src="images/linkedin (1).png" alt="LinkedIn">
+        <h3 style="text-align: center;">A LinkedIn Profile That Works For You</h3><br>
+        <p style="text-align: center;">Attract the right eyes, start conversations, and show up in recruiter searches.</p>
+      </div>
+      <div class="card">
+        <img src="images/interview (1).png" alt="Interview">
+        <h3 style="text-align: center;">An Interview Strategy That Builds Confidence</h3><br>
+        <p style="text-align: center;">Interview preperation with real HR professionals so you speak clearly confidently.</p>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>
